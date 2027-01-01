@@ -92,7 +92,7 @@ for t in ARTICLES:
     open(os.path.join(OUT, fn), "w", encoding="utf-8").write(page_html(real, body))
     entries.append((real, fn))
     print("OK:", real, len(body))
-    time.sleep(1)
+    time.sleep(4)
 
 idx = ["<!DOCTYPE html><html lang=zh><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>中共党史 · 维基百科离线资料</title><style>%s</style></head><body>" % CSS]
 idx.append("<h1>中共党史 · 维基百科离线资料</h1><p>来源：中文维基百科（离线快照，含图片）</p><ul>")
@@ -101,3 +101,4 @@ for real, fn in entries:
 idx.append("</ul></body></html>")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write("\n".join(idx))
 print("DONE", len([e for e in entries if e[1]]), "articles,", len(seen), "images")
+images")
