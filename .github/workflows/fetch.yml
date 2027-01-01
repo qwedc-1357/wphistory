@@ -1,0 +1,22 @@
+name: fetch-wp
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fetch.py
+      - name: publish
+        run: |
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          git checkout --orphan site
+          git rm -rf --cached . -q || true
+          git add site/
+          git commit -m "offline snapshot"
+          git push -f origin site
